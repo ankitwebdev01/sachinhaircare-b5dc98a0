@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { transformationsQuery, type Transformation } from "@/lib/store";
+import { resolveMediaUrl } from "@/lib/media-upload";
 import { useQuery } from "@tanstack/react-query";
 
 const MAX_ITEMS = 10;
@@ -58,9 +59,9 @@ export function Transformations() {
 function PairCard({ item }: { item: Transformation }) {
   return (
     <figure className="flex w-72 shrink-0 snap-start overflow-hidden rounded-2xl bg-card shadow-md sm:w-80">
-      <Frame src={item.before_url} label="Before" alt={item.caption ? `${item.caption} — before` : "Before"} />
+      <Frame src={resolveMediaUrl(item.before_url)} label="Before" alt={item.caption ? `${item.caption} — before` : "Before"} />
       <span className="w-px shrink-0 bg-border" />
-      <Frame src={item.after_url} label="After" alt={item.caption ? `${item.caption} — after` : "After"} accent />
+      <Frame src={resolveMediaUrl(item.after_url)} label="After" alt={item.caption ? `${item.caption} — after` : "After"} accent />
     </figure>
   );
 }

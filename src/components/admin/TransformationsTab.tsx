@@ -4,7 +4,7 @@ import { Plus, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { allTransformationsQuery, type Transformation } from "@/lib/store";
-import { deleteMediaFile, uploadMediaFile } from "@/lib/media-upload";
+import { deleteMediaFile, resolveMediaUrl, uploadMediaFile } from "@/lib/media-upload";
 
 const MAX_ITEMS = 10;
 type MediaField = "before_url" | "after_url";
@@ -142,12 +142,12 @@ export function TransformationsTab() {
             <div className="flex items-center justify-between md:col-span-2">
               <div className="flex items-center gap-3">
                 {item.before_url ? (
-                  <img src={item.before_url} alt="Before" className="h-20 w-16 rounded object-cover" />
+                  <img src={resolveMediaUrl(item.before_url)} alt="Before" className="h-20 w-16 rounded object-cover" />
                 ) : (
                   <div className="grid h-20 w-16 place-items-center rounded border border-dashed border-border text-[0.55rem] text-muted-foreground">Before</div>
                 )}
                 {item.after_url ? (
-                  <img src={item.after_url} alt="After" className="h-20 w-16 rounded object-cover" />
+                  <img src={resolveMediaUrl(item.after_url)} alt="After" className="h-20 w-16 rounded object-cover" />
                 ) : (
                   <div className="grid h-20 w-16 place-items-center rounded border border-dashed border-border text-[0.55rem] text-muted-foreground">After</div>
                 )}

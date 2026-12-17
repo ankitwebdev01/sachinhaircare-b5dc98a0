@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { ArrowLeft, ArrowRight, Play } from "lucide-react";
 import { trendingVideosQuery, type TrendingVideo } from "@/lib/store";
+import { resolveMediaUrl } from "@/lib/media-upload";
 import { useQuery } from "@tanstack/react-query";
 
 const MAX_VIDEOS = 10;
@@ -74,7 +75,8 @@ export function TrendingVideos() {
 }
 
 function VideoCard({ video }: { video: TrendingVideo }) {
-  const src = (video.video_url || "").trim();
+  const src = resolveMediaUrl(video.video_url.trim());
+  const poster = resolveMediaUrl(video.thumbnail_url);
 
   // Uploaded clip (or a direct video link): plays itself, on loop, no tapping needed.
   if (src && isVideoFile(src)) {
@@ -82,7 +84,7 @@ function VideoCard({ video }: { video: TrendingVideo }) {
       <div className="relative aspect-[9/16] w-44 shrink-0 snap-start overflow-hidden rounded-2xl bg-secondary shadow-md sm:w-52">
         <video
           src={src}
-          poster={video.thumbnail_url || undefined}
+          poster={poster || undefined}
           autoPlay
           loop
           muted
@@ -107,7 +109,7 @@ function VideoCard({ video }: { video: TrendingVideo }) {
       className="group relative aspect-[9/16] w-44 shrink-0 snap-start overflow-hidden rounded-2xl bg-secondary shadow-md transition-transform hover:-translate-y-1 sm:w-52"
     >
       {video.thumbnail_url ? (
-        <img src={video.thumbnail_url} alt={video.title || "Trending video"} loading="lazy" className="size-full object-cover" />
+        <img src={poster} alt={video.title || "Trending video"} loading="lazy" className="size-full object-cover" />
       ) : null}
       <div className="hero-veil absolute inset-0" />
       <span className="absolute inset-0 flex items-center justify-center">

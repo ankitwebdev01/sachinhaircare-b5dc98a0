@@ -4,7 +4,7 @@ import { Plus, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { allTrendingVideosQuery, type TrendingVideo } from "@/lib/store";
-import { deleteMediaFile, uploadMediaFile } from "@/lib/media-upload";
+import { deleteMediaFile, resolveMediaUrl, uploadMediaFile } from "@/lib/media-upload";
 
 const MAX_VIDEOS = 10;
 type MediaField = "video_url" | "thumbnail_url";
@@ -147,7 +147,7 @@ export function VideosTab() {
             <div className="flex items-center justify-between md:col-span-2">
               <div className="flex items-center gap-4">
                 {video.thumbnail_url ? (
-                  <img src={video.thumbnail_url} alt={video.title} className="h-28 w-16 rounded object-cover" />
+                  <img src={resolveMediaUrl(video.thumbnail_url)} alt={video.title} className="h-28 w-16 rounded object-cover" />
                 ) : (
                   <div className="grid h-28 w-16 place-items-center rounded border border-dashed border-border text-[0.6rem] text-muted-foreground">
                     No thumb
